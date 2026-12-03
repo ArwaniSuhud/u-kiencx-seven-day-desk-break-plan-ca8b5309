@@ -15,6 +15,9 @@ const DAYS: string[] = [
 ];
 
 const plan = DAYS.join("\n");
+if (DAYS.length !== 7 || plan.length < 1 || plan.length > 1000) {
+  throw new Error(`plan must be 7 days and 1 to 1000 characters, got ${DAYS.length} days, ${plan.length} characters`);
+}
 const dir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 fs.mkdirSync(dir, { recursive: true });
 const file = path.join(dir, "entry.txt");
